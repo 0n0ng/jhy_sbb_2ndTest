@@ -1,5 +1,6 @@
 package com.board.basic.article;
 
+import com.board.basic.DataNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,7 +25,12 @@ public class ArticleService {
 
     public Article getArticle(Integer id) {
         Optional<Article> article = this.articleRepository.findById(id);
-        return article.get();
+
+        if (article.isPresent()) {
+            return article.get();
+        } else {
+            throw new DataNotFoundException("article not found");
+        }
     }
 
     public List<Article> getList() {
