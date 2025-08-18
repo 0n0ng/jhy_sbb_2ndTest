@@ -21,6 +21,7 @@ public class UserService {
         // 암호화 하여 바밀번호 저장.
         user.setPassword(passwordEncoder.encode(password));
         this.userRepository.save(user);
+
         return user;
     }
 
