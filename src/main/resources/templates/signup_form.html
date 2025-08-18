@@ -12,6 +12,10 @@
             <input type="text" th:field="*{username}" class="form-control">
         </div>
         <div class="mb-3">
+            <label for="nickname" class="form-label">닉네임</label>
+            <input type="nickname" th:field="*{nickname}" class="form-control">
+        </div>
+        <div class="mb-3">
             <label for="password1" class="form-label">비밀번호</label>
             <input type="password" th:field="*{password1}" class="form-control">
         </div>
@@ -19,10 +23,7 @@
             <label for="password2" class="form-label">비밀번호 확인</label>
             <input type="password" th:field="*{password2}" class="form-control">
         </div>
-        <div class="mb-3">
-            <label for="email" class="form-label">이메일</label>
-            <input type="email" th:field="*{email}" class="form-control">
-        </div>
+
         <button type="submit" class="btn btn-primary">회원가입</button>
     </form>
 </div>
