@@ -84,12 +84,25 @@ public class ArticleController {
         return String.format("redirect:/article/detail/%s", id);
     }
 
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/delete/{id}")
+    public String delete(@Valid ArticleForm articleForm, BindingResult bindingResult,
+                         Principal principal, @PathVariable("id") Integer id){
+        Article article = this.articleService.getArticle(id);
+        if (!article.getAuthor().getUsername().equals(principal.getName())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "삭제권한이 없습니다.");
+        }
+        this.articleService.delete(article);
+        return "redirect:/";
+    }
+
     @GetMapping("/detail/{id}")
     public String detail(Model model, @PathVariable("id") Integer id) {
         Article article = this.articleService.getArticle(id);
         model.addAttribute("article", article);
 
         return "article_detail";
-    }
 
+
+    }
 }
